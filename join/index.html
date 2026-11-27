@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- KanjiLens tester sign-up page (draft). Hebrew for he* browsers, English otherwise. Host on GitHub Pages. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test KanjiLens</title>
+<meta name="description" content="Help test KanjiLens, a free kanji learning app for Android.">
+<style>
+  :root { --paper:#F6F1E7; --card:#FFFDF8; --line:#E3DBCB; --ink:#1C1B19; --muted:#6E675B; --seal:#C8372D; --green:#3F7D5A; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--paper); color:var(--ink); font:17px/1.5 system-ui, "Segoe UI", Heebo, Arial, sans-serif; padding:0 16px 48px; }
+  main { max-width:560px; margin:0 auto; }
+  .banner { display:none; background:var(--seal); color:#fff; padding:14px 16px; margin:0 -16px 16px; }
+  .banner p { margin-bottom:10px; font-weight:600; }
+  .banner .row { display:flex; gap:10px; flex-wrap:wrap; }
+  .banner a, .banner button { background:#fff; color:var(--seal); border:0; border-radius:10px; padding:10px 14px; font:inherit; font-weight:700; text-decoration:none; cursor:pointer; }
+  header { display:flex; align-items:center; gap:14px; padding-top:28px; }
+  .seal { width:56px; height:56px; border-radius:50%; background:var(--seal); color:#fff; display:grid; place-items:center; font:700 32px "Yu Gothic", "Noto Serif JP", serif; flex:none; }
+  h1 { font:600 30px Georgia, serif; }
+  .tag { color:var(--muted); }
+  .pills { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0; }
+  .pill { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px 12px; font-weight:600; font-size:15px; }
+  .shots { display:flex; gap:10px; overflow-x:auto; padding-bottom:6px; }
+  .shots img { width:150px; border-radius:16px; border:6px solid var(--ink); flex:none; }
+  h2 { font-size:20px; margin:26px 0 6px; }
+  .note { color:var(--muted); font-size:15px; margin-bottom:12px; }
+  ol { list-style:none; display:grid; gap:12px; }
+  .step { display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; }
+  .num { width:36px; height:36px; border-radius:50%; background:var(--ink); color:#fff; display:grid; place-items:center; font-weight:700; flex:none; }
+  .step div { flex:1; }
+  .step small { color:var(--muted); display:block; font-size:14px; }
+  .step a { background:var(--seal); color:#fff; text-decoration:none; font-weight:700; border-radius:10px; padding:10px 14px; white-space:nowrap; }
+  .qr { display:none; margin-top:22px; text-align:center; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
+  .qr img { width:180px; height:180px; image-rendering:pixelated; }
+  details { margin-top:22px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 16px; }
+  summary { font-weight:700; cursor:pointer; }
+  details li { margin:8px 0 0 0; list-style:disc inside; }
+  footer { margin-top:28px; color:var(--muted); font-size:14px; }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <div class="banner" id="inapp">
+    <p data-t="inapp"></p>
+    <div class="row">
+      <a id="openChrome" href="#" data-t="openChrome"></a>
+      <button id="copy" type="button" data-t="copy"></button>
+    </div>
+  </div>
+
+  <header>
+    <div class="seal">漢</div>
+    <div><h1>KanjiLens</h1><div class="tag" data-t="tag"></div></div>
+  </header>
+
+  <div class="pills"><span class="pill" data-t="free"></span><span class="pill" data-t="noads"></span><span class="pill" data-t="nosignup"></span></div>
+
+  <div class="shots" id="shots"></div>
+
+  <h2 data-t="how"></h2>
+  <p class="note" data-t="sameAccount"></p>
+  <ol>
+    <li class="step"><span class="num">1</span><div><b data-t="s1"></b><small data-t="s1d"></small></div><a href="https://groups.google.com/g/kanjilens-testers" data-t="s1b"></a></li>
+    <li class="step"><span class="num">2</span><div><b data-t="s2"></b><small data-t="s2d"></small></div><a href="https://play.google.com/apps/testing/com.kanjilens.app" data-t="s2b"></a></li>
+    <li class="step"><span class="num">3</span><div><b data-t="s3"></b><small data-t="s3d"></small></div><a href="https://play.google.com/store/apps/details?id=com.kanjilens.app" data-t="s3b"></a></li>
+  </ol>
+
+  <div class="qr" id="qr"><p data-t="qr"></p><img id="qrimg" alt="QR code"></div>
+
+  <details>
+    <summary data-t="stuck"></summary>
+    <ul>
+      <li data-t="h1"></li>
+      <li data-t="h2"></li>
+      <li data-t="h3"></li>
+      <li data-t="h4"></li>
+    </ul>
+  </details>
+
+  <footer><span data-t="contact"></span> <a href="mailto:oribraverman.apps@gmail.com">oribraverman.apps@gmail.com</a></footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const T = {
+  en: {
+    inapp: "You're in Facebook's built-in browser. Google sign-in doesn't work here. Open this page in Chrome first.",
+    openChrome: "Open in Chrome", copy: "Copy link", copied: "Copied ✓",
+    tag: "Scan, write and collect kanji", free: "Free", noads: "No ads", nosignup: "No sign-up",
+    how: "Become a tester in 3 steps", sameAccount: "Use the same Google account (the one on your Play Store) in all 3 steps.",
+    s1: "Join the testers group", s1d: "One tap on “Join group”", s1b: "Join",
+    s2: "Opt in to the test", s2d: "Tap “Become a tester”. Joining the group alone is not enough", s2b: "Opt in",
+    s3: "Install the app", s3d: "Keep it installed for 14 days", s3b: "Install",
+    qr: "On a computer? Scan this with your Android phone:",
+    stuck: "Stuck?",
+    h1: "“403 disallowed_useragent” or a sign-in loop: open the page in Chrome, not inside Facebook or Instagram.",
+    h2: "Step 2 says you're not allowed: wait a few minutes after step 1 and check you're on the same Google account.",
+    h3: "Step 3 says the app isn't available: finish step 2 first; it can take a few minutes to show up.",
+    h4: "Several Google accounts on the phone: switch the Play Store to the account you used in steps 1 and 2.",
+    contact: "Questions or feedback:"
+  },
+  he: {
+    inapp: "פתחת את הדף בתוך הדפדפן של פייסבוק, והתחברות לגוגל לא עובדת בו. צריך לפתוח את הדף בכרום.",
+    openChrome: "פתיחה בכרום", copy: "העתקת הקישור", copied: "הועתק ✓",
+    tag: "סורקים, כותבים ואוספים קאנג׳י", free: "חינם", noads: "בלי פרסומות", nosignup: "בלי הרשמה",
+    how: "מצטרפים לבדיקה ב-3 שלבים", sameAccount: "בכל 3 השלבים צריך להשתמש באותו חשבון גוגל, זה שמחובר ל-Play בטלפון.",
+    s1: "הצטרפות לקבוצת הבודקים", s1d: "לחיצה אחת על „הצטרפות לקבוצה”", s1b: "הצטרפות",
+    s2: "אישור ההשתתפות בבדיקה", s2d: "לוחצים Become a tester. ההצטרפות לקבוצה לבד לא מספיקה", s2b: "אישור",
+    s3: "התקנת האפליקציה", s3d: "ומשאירים אותה מותקנת 14 יום", s3b: "התקנה",
+    qr: "גולשים מהמחשב? אפשר לסרוק עם טלפון האנדרואיד:",
+    stuck: "נתקעת?",
+    h1: "מופיעה השגיאה 403 disallowed_useragent, או שההתחברות חוזרת על עצמה: פותחים את הדף בכרום, לא מתוך פייסבוק או אינסטגרם.",
+    h2: "בשלב 2 כתוב שאין הרשאה: מחכים כמה דקות אחרי שלב 1, ובודקים שזה אותו חשבון גוגל.",
+    h3: "בשלב 3 כתוב שהאפליקציה לא זמינה: קודם מסיימים את שלב 2. לפעמים לוקח כמה דקות עד שהיא מופיעה.",
+    h4: "יש בטלפון כמה חשבונות גוגל: מחליפים ב-Play לחשבון שבו השתמשת בשלבים 1 ו-2.",
+    contact: "שאלות או הערות:"
+  }
+};
+const lang = /^(he|iw)/i.test(navigator.language || "") ? "he" : "en";
+const t = T[lang];
+document.documentElement.lang = lang;
+document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t]; });
+document.getElementById("shots").innerHTML = ["home", "draw", "collection"]
+  .map(n => `<img src="img/${lang}-${n}.jpg" alt="" loading="lazy">`).join("");
+
+const url = location.href.split("#")[0];
+const ua = navigator.userAgent || "";
+if (/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)) {
+  document.getElementById("inapp").style.display = "block";
+  // Android: an intent link hands the page to Chrome; elsewhere the copy button is the fallback.
+  document.getElementById("openChrome").href = /Android/i.test(ua)
+    ? "intent://" + url.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end"
+    : url;
+}
+document.getElementById("copy").onclick = async (e) => {
+  try { await navigator.clipboard.writeText(url); } catch { prompt("", url); return; }
+  e.target.textContent = t.copied;
+};
+if (!/Android|iPhone|iPad/i.test(ua) && window.qrcode) {
+  const q = qrcode(0, "M"); q.addData(url); q.make();
+  document.getElementById("qrimg").src = q.createDataURL(6, 2);
+  document.getElementById("qr").style.display = "block";
+}
+</script>
+</body>
+</html>
