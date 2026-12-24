@@ -55,7 +55,7 @@
     <div><h1>KanjiLens</h1><div class="tag" data-t="tag"></div></div>
   </header>
 
-  <div class="pills"><span class="pill" data-t="free"></span><span class="pill" data-t="noads"></span><span class="pill" data-t="nosignup"></span></div>
+  <div class="pills"><span class="pill" data-t="android"></span><span class="pill" data-t="free"></span><span class="pill" data-t="noads"></span><span class="pill" data-t="nosignup"></span></div>
 
   <div class="shots" id="shots"></div>
 
@@ -72,6 +72,7 @@
   <details>
     <summary data-t="stuck"></summary>
     <ul>
+      <li data-t="h0"></li>
       <li data-t="h1"></li>
       <li data-t="h2"></li>
       <li data-t="h3"></li>
@@ -79,7 +80,7 @@
     </ul>
   </details>
 
-  <footer><span data-t="contact"></span> <a href="mailto:oribraverman.apps@gmail.com">oribraverman.apps@gmail.com</a></footer>
+  <footer><span data-t="contact"></span> <a href="mailto:oribraverman.apps@gmail.com">oribraverman.apps@gmail.com</a> · <a href="../" data-t="privacy"></a></footer>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -88,34 +89,36 @@ const T = {
   en: {
     inapp: "You're in Facebook's built-in browser. Google sign-in doesn't work here. Open this page in Chrome first.",
     openChrome: "Open in Chrome", copy: "Copy link", copied: "Copied ✓",
-    tag: "Scan, write and collect kanji", free: "Free", noads: "No ads", nosignup: "No sign-up",
-    how: "Become a tester in 3 steps", sameAccount: "Use the same Google account (the one on your Play Store) in all 3 steps.",
-    s1: "Join the testers group", s1d: "One tap on “Join group”", s1b: "Join",
+    tag: "Scan, write and collect kanji", android: "Android only", free: "Free", noads: "No ads", nosignup: "No account in the app",
+    how: "Become a tester in 3 steps", sameAccount: "Use the same Google account (the one on your Play Store) in all 3 steps. Only the group owner can see your email.",
+    s1: "Join the testers group", s1d: "Tap “Sign in” at the top if you see it, then “Join group”", s1b: "Join",
     s2: "Opt in to the test", s2d: "Tap “Become a tester”. Joining the group alone is not enough", s2b: "Opt in",
-    s3: "Install the app", s3d: "Keep it installed for 14 days", s3b: "Install",
+    s3: "Install the app", s3d: "Keep it installed for 14 days. Google requires this before a public release", s3b: "Install",
     qr: "On a computer? Scan this with your Android phone:",
     stuck: "Stuck?",
+    h0: "No “Join group” button in step 1: you're not signed in (tap “Sign in” at the top), or you've already joined.",
     h1: "“403 disallowed_useragent” or a sign-in loop: open the page in Chrome, not inside Facebook or Instagram.",
     h2: "Step 2 says you're not allowed: wait a few minutes after step 1 and check you're on the same Google account.",
     h3: "Step 3 says the app isn't available: finish step 2 first; it can take a few minutes to show up.",
     h4: "Several Google accounts on the phone: switch the Play Store to the account you used in steps 1 and 2.",
-    contact: "Questions or feedback:"
+    contact: "Questions or feedback:", privacy: "Privacy policy"
   },
   he: {
     inapp: "פתחת את הדף בתוך הדפדפן של פייסבוק, והתחברות לגוגל לא עובדת בו. צריך לפתוח את הדף בכרום.",
     openChrome: "פתיחה בכרום", copy: "העתקת הקישור", copied: "הועתק ✓",
-    tag: "סורקים, כותבים ואוספים קאנג׳י", free: "חינם", noads: "בלי פרסומות", nosignup: "בלי הרשמה",
-    how: "מצטרפים לבדיקה ב-3 שלבים", sameAccount: "בכל 3 השלבים צריך להשתמש באותו חשבון גוגל, זה שמחובר ל-Play בטלפון.",
-    s1: "הצטרפות לקבוצת הבודקים", s1d: "לחיצה אחת על „הצטרפות לקבוצה”", s1b: "הצטרפות",
+    tag: "סורקים, כותבים ואוספים קאנג׳י", android: "לאנדרואיד בלבד", free: "חינם", noads: "בלי פרסומות", nosignup: "בלי חשבון באפליקציה",
+    how: "מצטרפים לבדיקה ב-3 שלבים", sameAccount: "בכל 3 השלבים צריך להשתמש באותו חשבון גוגל, זה שמחובר ל-Play בטלפון. רק בעל הקבוצה רואה את המייל שלך.",
+    s1: "הצטרפות לקבוצת הבודקים", s1d: "אם מופיע למעלה „כניסה”, לוחצים עליו, ואז על „הצטרפות לקבוצה”", s1b: "הצטרפות",
     s2: "אישור ההשתתפות בבדיקה", s2d: "לוחצים Become a tester. ההצטרפות לקבוצה לבד לא מספיקה", s2b: "אישור",
-    s3: "התקנת האפליקציה", s3d: "ומשאירים אותה מותקנת 14 יום", s3b: "התקנה",
+    s3: "התקנת האפליקציה", s3d: "ומשאירים אותה מותקנת 14 יום. גוגל דורשת את זה לפני פרסום לכולם", s3b: "התקנה",
     qr: "גולשים מהמחשב? אפשר לסרוק עם טלפון האנדרואיד:",
     stuck: "נתקעת?",
+    h0: "אין בשלב 1 כפתור „הצטרפות לקבוצה”: לא התחברת לגוגל (לוחצים „כניסה” למעלה), או שכבר הצטרפת.",
     h1: "מופיעה השגיאה 403 disallowed_useragent, או שההתחברות חוזרת על עצמה: פותחים את הדף בכרום, לא מתוך פייסבוק או אינסטגרם.",
     h2: "בשלב 2 כתוב שאין הרשאה: מחכים כמה דקות אחרי שלב 1, ובודקים שזה אותו חשבון גוגל.",
     h3: "בשלב 3 כתוב שהאפליקציה לא זמינה: קודם מסיימים את שלב 2. לפעמים לוקח כמה דקות עד שהיא מופיעה.",
     h4: "יש בטלפון כמה חשבונות גוגל: מחליפים ב-Play לחשבון שבו השתמשת בשלבים 1 ו-2.",
-    contact: "שאלות או הערות:"
+    contact: "שאלות או הערות:", privacy: "מדיניות פרטיות"
   }
 };
 const lang = /^(he|iw)/i.test(navigator.language || "") ? "he" : "en";
