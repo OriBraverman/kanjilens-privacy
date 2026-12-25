@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- KanjiLens tester sign-up page (draft). Hebrew for he* browsers, English otherwise. Host on GitHub Pages. -->
+<!-- KanjiLens tester sign-up page (draft). Hebrew for he* browsers, Spanish for es*, English otherwise. Host on GitHub Pages. -->
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
@@ -103,6 +103,23 @@ const T = {
     h4: "Several Google accounts on the phone: switch the Play Store to the account you used in steps 1 and 2.",
     contact: "Questions or feedback:", privacy: "Privacy policy"
   },
+  es: {
+    inapp: "Has abierto esta página dentro del navegador de Facebook, y ahí no funciona el inicio de sesión de Google. Ábrela en Chrome.",
+    openChrome: "Abrir en Chrome", copy: "Copiar enlace", copied: "Copiado ✓",
+    tag: "Escanea, escribe y colecciona kanji", android: "Solo Android", free: "Gratis", noads: "Sin anuncios", nosignup: "Sin cuenta en la app",
+    how: "Participa en la prueba en 3 pasos", sameAccount: "Usa la misma cuenta de Google (la de tu Play Store) en los 3 pasos. Solo el propietario del grupo puede ver tu correo.",
+    s1: "Únete al grupo de prueba", s1d: "Si aparece arriba «Iniciar sesión», tócalo primero. Después, toca «Unirse al grupo»", s1b: "Unirme",
+    s2: "Acepta participar en la prueba", s2d: "Toca «Become a tester» (convertirse en tester). No basta con unirse al grupo", s2b: "Aceptar",
+    s3: "Instala la app", s3d: "No la desinstales durante 14 días. Google lo exige antes de publicarla para todos", s3b: "Instalar",
+    qr: "¿Estás en un ordenador? Escanea este código con tu teléfono Android:",
+    stuck: "¿Algo no funciona?",
+    h0: "No aparece «Unirse al grupo» en el paso 1: no has iniciado sesión (toca «Iniciar sesión» arriba) o ya te has unido.",
+    h1: "Sale «403 disallowed_useragent» o el inicio de sesión se repite: abre la página en Chrome, no dentro de Facebook o Instagram.",
+    h2: "El paso 2 dice que no tienes permiso: espera unos minutos después del paso 1 y comprueba que es la misma cuenta de Google.",
+    h3: "El paso 3 dice que la app no está disponible: termina antes el paso 2. Puede tardar unos minutos en aparecer.",
+    h4: "Hay varias cuentas de Google en el teléfono: cambia en Play Store a la cuenta que usaste en los pasos 1 y 2.",
+    contact: "Preguntas o comentarios:", privacy: "Política de privacidad"
+  },
   he: {
     inapp: "פתחת את הדף בתוך הדפדפן של פייסבוק, והתחברות לגוגל לא עובדת בו. צריך לפתוח את הדף בכרום.",
     openChrome: "פתיחה בכרום", copy: "העתקת הקישור", copied: "הועתק ✓",
@@ -121,7 +138,7 @@ const T = {
     contact: "שאלות או הערות:", privacy: "מדיניות פרטיות"
   }
 };
-const lang = /^(he|iw)/i.test(navigator.language || "") ? "he" : "en";
+const lang = /^(he|iw)/i.test(navigator.language || "") ? "he" : /^es/i.test(navigator.language || "") ? "es" : "en";
 const t = T[lang];
 document.documentElement.lang = lang;
 document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
